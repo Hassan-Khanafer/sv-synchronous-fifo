@@ -17,7 +17,8 @@ module fifo_tb;
         .read(fifo_bus.read),
         .write(fifo_bus.write),
         .data_out(fifo_bus.data_out),
-        .read_valid(fifo_bus.read_valid)
+        .read_valid(fifo_bus.read_valid),
+        .occupancy_counter()
     );
    
     initial begin
@@ -29,6 +30,7 @@ module fifo_tb;
         "vif",
         fifo_bus
         );
+        
         //"Set" function for monitor to be able to connect to DUT
         uvm_config_db#(virtual fifo_if)::set(
         null,

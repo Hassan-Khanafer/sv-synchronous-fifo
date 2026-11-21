@@ -1,4 +1,4 @@
-class fifo_monitor extends uvm_monitor;
+       class fifo_monitor extends uvm_monitor;
     `uvm_component_utils(fifo_monitor)
 
 
@@ -51,7 +51,17 @@ class fifo_monitor extends uvm_monitor;
                 tx.read_valid = vif.read_valid;
 
                 //This prints the results 
-                `uvm_info("FIFO_MON", $sformatf("write=%0b, data_in=%0d, empty=%0b",tx.write, tx.data_in, tx.empty),UVM_LOW);
+                `uvm_info("FIFO_MON",
+                    $sformatf(
+                    "reset=%b, write=%b, read=%b, data_in=%0d, data_out=%0d, read_valid=%b, full=%b, empty=%b",
+                    tx.reset,
+                    tx.write,
+                    tx.read,
+                    tx.data_in,
+                    tx.data_out,
+                    tx.read_valid,
+                    tx.full,
+                    tx.empty),UVM_LOW)
 
                 //Write to all listeners
                 fifo_item_broadcast.write(tx);

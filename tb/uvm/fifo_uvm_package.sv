@@ -14,6 +14,7 @@ package fifo_uvm_pkg;
     `include "fifo_sequencer.sv"
     `include "fifo_driver.sv"
     `include "fifo_monitor.sv"
+    `include "fifo_scoreboard.sv"
 
     // UVM hierarchy
     `include "fifo_agent.sv"

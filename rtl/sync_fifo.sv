@@ -7,12 +7,12 @@ module sync_fifo(
     input logic read,
     input logic write,
     output logic [7:0] data_out,
-    output logic read_valid
+    output logic read_valid,
+    output logic [4:0] occupancy_counter
 );
 logic [7:0] fifo [15:0];
 logic [3:0] read_ptr;
 logic [3:0] write_ptr;
-logic [4:0] occupancy_counter;
 
 // This deals with synchnronous reset. If reset is '0' at the rising clk edge, counter,
 //pointers, and whether the read was valid or not all get reset back to zero

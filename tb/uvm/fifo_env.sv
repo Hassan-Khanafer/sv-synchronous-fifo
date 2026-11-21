@@ -6,10 +6,22 @@ class fifo_env extends uvm_env;
     endfunction
 
     fifo_agent agent;
+    fifo_scoreboard scoreboard;
 
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
+
+        //Initiate agent and scoreboard
         agent = fifo_agent::type_id::create("agent", this);
+        scoreboard = fifo_scoreboard::type_id::create("scoreboard",this);
+    endfunction
+
+    function void connect_phase(uvm_phase phase);
+        super.connect_phase(phase);
+        
+        //Connect monitor to scoreboard through the agent
+        agent.monitor.fifo_item_broadcast.connect(scoreboard.ap_imp);
+        
     endfunction
 
 endclass //fifo_env extends uvm_env
