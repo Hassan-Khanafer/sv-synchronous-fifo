@@ -19,3 +19,13 @@ work/
 
 # Temporary files
 *.swp
+
+# Verilator-generated build files
+obj_dir/
+
+# Generated regression logs, coverage, and summaries
+regression_results/
+
+# Simulation waveforms
+*.vcd
+*.fst

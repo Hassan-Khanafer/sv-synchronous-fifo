@@ -18,7 +18,7 @@ module fifo_tb;
         .write(fifo_bus.write),
         .data_out(fifo_bus.data_out),
         .read_valid(fifo_bus.read_valid),
-        .occupancy_counter()
+        .occupancy_counter(fifo_bus.occupancy_counter)
     );
    
     initial begin
@@ -40,6 +40,6 @@ module fifo_tb;
         );
 
         //Once we've done both, we can start our test class
-        run_test("fifo_test");
+        run_test();
     end
 endmodule

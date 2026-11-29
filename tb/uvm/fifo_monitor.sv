@@ -49,11 +49,13 @@
                 tx.empty = vif.empty;
                 tx.data_out = vif.data_out;
                 tx.read_valid = vif.read_valid;
+                tx.occupancy_counter = vif.occupancy_counter;
+                tx.occupancy_counter_before_tx = vif.mon_cb.occupancy_counter;
 
                 //This prints the results 
                 `uvm_info("FIFO_MON",
                     $sformatf(
-                    "reset=%b, write=%b, read=%b, data_in=%0d, data_out=%0d, read_valid=%b, full=%b, empty=%b",
+                    "reset=%b, write=%b, read=%b, data_in=%0d, data_out=%0d, read_valid=%b, full=%b, empty=%b, occupancy_counter=%0d",
                     tx.reset,
                     tx.write,
                     tx.read,
@@ -61,7 +63,8 @@
                     tx.data_out,
                     tx.read_valid,
                     tx.full,
-                    tx.empty),UVM_LOW)
+                    tx.empty,
+                    tx.occupancy_counter),UVM_LOW)
 
                 //Write to all listeners
                 fifo_item_broadcast.write(tx);

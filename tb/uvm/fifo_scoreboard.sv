@@ -21,14 +21,16 @@ class fifo_scoreboard extends uvm_scoreboard;
 
     //Since the Monitor did write(tx) to broadcast the results, the scoreboard does write(tx) to receive those results
     function void write(fifo_item tx);
+    //Temporary variable to store size before the transaction occurs
+    int unsigned sim_fifo_Size_B4_tx = sim_fifo.size();
         
-    //Initialize a queue and virtual outputs to act as comparators with actual results
     //Next couple of lines deals with what the DUT should do depending on the inputs
         if (tx.reset == 0) begin
             sim_fifo.delete();
             sim_empty = 1;
             sim_read_valid = 0;
             sim_full = 0;
+
             if (sim_read_valid !== tx.read_valid || sim_full !== tx.full || sim_empty !== tx.empty) begin
                 `uvm_error("RST", $sformatf("read_valid, full status, and/or empty status failed on a reset. Expected respectively: 0x%b, 0x%b, 0x%b Actual: 0x%b, 0x%b, 0x%b", sim_read_valid, sim_full, sim_empty, tx.read_valid, tx.full,tx.empty));
             end
@@ -57,7 +59,7 @@ class fifo_scoreboard extends uvm_scoreboard;
                 end
             end
             
-            //Check: FIFO is full and we attempt to write 
+            //Check: Normal write FIFO is full
             else if (tx.write == 1 && tx.read == 0 && sim_fifo.size() == 16)begin
                 sim_full = 1;
                 sim_read_valid = 0;
@@ -179,6 +181,14 @@ class fifo_scoreboard extends uvm_scoreboard;
                     `uvm_info(scenario, $sformatf("read_valid, full status, and/or empty status passed on a read/write. Expected respectively: 0x%b, 0x%b, 0x%b Actual: 0x%b, 0x%b, 0x%b", sim_read_valid, sim_full, sim_empty, tx.read_valid, tx.full,tx.empty), UVM_NONE);
                 end
             end
+        end
+        
+        //Check that the occupancy counter and fifo_size match after each transaction
+        if (sim_fifo.size() !== 32'(tx.occupancy_counter)) begin
+            `uvm_error("OCC_MISMATCH", $sformatf("Occupancy Counter failed at the following transaction. Inputs: write = 0x%b, read = 0x%b, size before tx: %d. Expected Size After tx: %d. Actual Size after tx: %d", tx.write, tx.read, sim_fifo_Size_B4_tx, sim_fifo.size(), tx.occupancy_counter));
+        end
+        else begin
+            `uvm_info("OCC_MISMATCH", $sformatf("Occupancy Passed Current tx. Expected Size: %d Actual Size: %d", sim_fifo.size(), tx.occupancy_counter), UVM_NONE);
         end
     endfunction
 endclass //fifo_scoreboard extends uvm_component

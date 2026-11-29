@@ -10,6 +10,8 @@ class fifo_item extends uvm_sequence_item;
     logic full;
     logic empty;
     logic read_valid;
+    logic [4:0] occupancy_counter;
+    logic [4:0] occupancy_counter_before_tx;
 
     function new(string name = "fifo_item");
         super.new(name);
