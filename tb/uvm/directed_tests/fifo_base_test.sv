@@ -6,6 +6,8 @@ class fifo_base_test extends uvm_test;
         super.new(name,parent);
     endfunction
 
+    bit running_random_test = 0;
+    fifo_random_sequence randomSequences2run[$];
     fifo_sequence sequences2run[$];
     fifo_sequence seq_reset;
     fifo_env env; //Creates a handle that will reference a fifo_env type
@@ -19,17 +21,27 @@ class fifo_base_test extends uvm_test;
         //Add a sequence that always resets the fifo
         seq_reset = fifo_sequence::type_id::create("seq_reset");
         seq_reset.reset = 0;
-        sequences2run.push_back(seq_reset);
     endfunction
 
     //Initiates the sequence domino effect. As in, starts the sequence -> sequencer -> driver and so on effect
     task run_phase (uvm_phase phase);
 
-        super.run_phase(phase);
+        super.run_phase(phase);        
+        
         phase.raise_objection(this);
-        for (int i = 0 ; i < sequences2run.size() ;i++ ) begin
-            sequences2run[i].start(env.agent.sequencer);
+        seq_reset.start(env.agent.sequencer); //always start by resetting fifo
+        if (!running_random_test) begin
+            for (int i = 0 ; i < sequences2run.size() ;i++ ) begin
+                sequences2run[i].start(env.agent.sequencer);
+            end            
         end
+
+        else begin
+            for (int i = 0; i < randomSequences2run.size(); i++) begin
+                randomSequences2run[i].start(env.agent.sequencer);
+            end
+        end
+
         #3ns; //This causes a delay to ensure monitor has enough time to sample before the objection is dropped and our UVM infrastructure is killed. this is a quick fix, need to change later.
         phase.drop_objection(this);
         
