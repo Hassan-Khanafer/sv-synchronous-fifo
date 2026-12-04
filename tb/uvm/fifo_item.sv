@@ -32,6 +32,15 @@ class fifo_item extends uvm_sequence_item;
         }
     }
 
+    constraint reset_constraint{
+        if (type_of_test == "reset"){
+            reset dist{1 := 40, 0 := 60};
+        }
+        else{
+            reset == 1'b1;
+        }
+    }
+
     function new(string name = "fifo_item");
         super.new(name);
     endfunction

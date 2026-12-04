@@ -57,4 +57,5 @@ package fifo_uvm_pkg;
     `include "random_tests/fifo_random_equal_test.sv"
     `include "random_tests/fifo_random_write_more_test.sv"
     `include "random_tests/fifo_random_read_more_test.sv"
+    `include "random_tests/fifo_random_reset_test.sv"
 endpackage : fifo_uvm_pkg
