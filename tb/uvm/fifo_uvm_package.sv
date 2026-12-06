@@ -10,6 +10,8 @@ package fifo_uvm_pkg;
     `include "fifo_item.sv"
     `include "fifo_sequence.sv"
     `include "fifo_random_sequence.sv"
+    `include "fifo_random_burst_seq.sv"
+    `include "fifo_directed_wraparound_seq.sv"
 
     // UVM agent components
     `include "fifo_sequencer.sv"
@@ -52,10 +54,12 @@ package fifo_uvm_pkg;
     `include "directed_tests/fifo_data_patterns_test.sv"
     `include "directed_tests/fifo_pointer_wraparound_test.sv"
     `include "directed_tests/fifo_new_test.sv"
+    `include "directed_tests/fifo_directed_wraparound_test.sv"
 
     //Random tests
     `include "random_tests/fifo_random_equal_test.sv"
     `include "random_tests/fifo_random_write_more_test.sv"
     `include "random_tests/fifo_random_read_more_test.sv"
     `include "random_tests/fifo_random_reset_test.sv"
+    `include "random_tests/fifo_random_burst_test.sv"
 endpackage : fifo_uvm_pkg

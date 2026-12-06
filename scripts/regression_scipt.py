@@ -70,9 +70,9 @@ def discrete_or_random_test (type: str):
                 print("Invalid input. Please enter a whole number.")
 
         #If its manual, we direclty set the seed here to be used later. If the user wants random seeds generated for each test, we have to handle that in the for loop running thorugh all tests         
-        if (manual_or_automatic_seed == 'MANUAL'):
-                actual_seed = input('What do you want your seed to be? Please choose a Positive value: ')
-                list_of_seeds.append(actual_seed)
+        if manual_or_automatic_seed == 'MANUAL':
+            SEED_NUMBER = int(input('Enter a positive seed number: '))
+            actual_seed = '+verilator+seed+' + str(SEED_NUMBER)
 
         actual_path = Path(RANDOM_TEST_FOLDER_PATH)
         coverage_command = COMMAND_TO_COVERAGE_RANDOM
@@ -95,7 +95,7 @@ def discrete_or_random_test (type: str):
                     SEED_NUMBER = random.randint(1, 10000)
                     SEED_RANDOM = '+verilator+seed+' + str(SEED_NUMBER)
                     actual_seed = SEED_RANDOM
-                    list_of_seeds.append(actual_seed)        
+                list_of_seeds.append(str(SEED_NUMBER))        
             #We run the tests by iterating through the test files and running the appropriate verilator command to run them
             current_file = file.stem
             result = subprocess.run( #Run the different tests files
@@ -126,8 +126,11 @@ def discrete_or_random_test (type: str):
         no_fatals = False
         no_return_errors = False
         this_test_passed = False
-        with open(file, "r", encoding="utf-8") as file:
-            for line in file:
+        failure_reason = "Unknown failure - check individual log"
+        with open(file, "r", encoding="utf-8") as log_file:
+            for line in log_file:
+                if "[SVA_FAIL]" in line:
+                    failure_reason = line.split("[SVA_FAIL]", 1)[1].strip()
                 if TARGET1 in line:
                     no_errors = True
                 if TARGET2 in line:
@@ -142,7 +145,8 @@ def discrete_or_random_test (type: str):
                     no_return_errors = False
         if (not this_test_passed):
             FAILS += 1
-            list_of_failed_tests.append(file.name)
+            list_of_failed_tests.append(
+            f"{file.stem}\n    Reason: {failure_reason}\n")
         else:
             continue
 
@@ -177,18 +181,25 @@ def discrete_or_random_test (type: str):
     check=False,
     cwd = CURRENT_WORKING_DIRECTORY)
 
+    #Pair up tests and seeds together
+    seed_summary = "\n".join(
+    f"{test}: {seed}"
+    for test, seed in zip(list_of_tests, list_of_seeds)
+    )
+
     #Create, Write, and print 'high_level_summary_direct'
     with open(actual_high_level_summary, 'w') as file:
         file.write(f"""====================================TEST RESULTS====================================
-                Type of Test: {type}
-                NUMBER OF TESTS PASSED = {PASSES}
-                NUMBER OF TESTS FAILED = {FAILS}
-                TESTS FAILED ARE: {list_of_failed_tests}
+Type of Test: {type}
+NUMBER OF TESTS PASSED = {PASSES}
+NUMBER OF TESTS FAILED = {FAILS}
+TESTS FAILED ARE:
+{chr(10).join(list_of_failed_tests)}
                 
                 {summary_result.stdout}
                 {summary_result.stderr}
-List of tests. Each index corresponds to each seed for randomization: {list_of_tests}
-Seed Number for this test. If empty, then direct test was performed: {list_of_seeds}
+TESTS AND ASSOCIATED SEEDS:
+{seed_summary}
 =====================================================================================
                 """)
         

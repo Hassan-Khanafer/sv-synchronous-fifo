@@ -33,7 +33,7 @@ always_ff@(posedge clk) begin
                 write_ptr <= write_ptr + 1'b1;
                 fifo[write_ptr] <= data_in;
             end
-        else if ( 0 < occupancy_counter && occupancy_counter <= 16 && write == 0 && read == 1) begin
+        else if ( 0 < occupancy_counter && write == 0 && read == 1) begin
                 occupancy_counter <= occupancy_counter - 1;
                 data_out <= fifo[read_ptr];
                 read_ptr <= read_ptr + 1;
