@@ -1,0 +1,8 @@
+`verilator_config
+
+coverage_off -file "*/uvm-2020-3.2/*"
+coverage_off -file "*/verilated_std.sv"
+coverage_off -file "*tb/uvm/*"
+
+coverage_on -file "*rtl/sync_fifo.sv"
+coverage_on -file "*tb/uvm/fifo_coverage.sv"

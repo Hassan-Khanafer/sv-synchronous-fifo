@@ -1,0 +1,25 @@
+# SystemC::Coverage-3
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl10n18binidleh__vlAnonCG_fifo_cg.operation_cp.idle' 72
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl11n18binwrite_onlyh__vlAnonCG_fifo_cg.operation_cp.write_only' 70
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl12n18binread_onlyh__vlAnonCG_fifo_cg.operation_cp.read_only' 75
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl13n18binbothh__vlAnonCG_fifo_cg.operation_cp.both' 69
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl17n18binemptyh__vlAnonCG_fifo_cg.occupancy_cp.empty' 268
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl18n18binpartialh__vlAnonCG_fifo_cg.occupancy_cp.partial' 18
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl19n18binalmosth__vlAnonCG_fifo_cg.occupancy_cp.almost' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl20n18binfullh__vlAnonCG_fifo_cg.occupancy_cp.full' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binboth_x_almostcross1Cbboth,almosth__vlAnonCG_fifo_cg.cross_operation_occupancy.both_x_almost' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binboth_x_emptycross1Cbboth,emptyh__vlAnonCG_fifo_cg.cross_operation_occupancy.both_x_empty' 63
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binboth_x_fullcross1Cbboth,fullh__vlAnonCG_fifo_cg.cross_operation_occupancy.both_x_full' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binboth_x_partialcross1Cbboth,partialh__vlAnonCG_fifo_cg.cross_operation_occupancy.both_x_partial' 6
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binidle_x_almostcross1Cbidle,almosth__vlAnonCG_fifo_cg.cross_operation_occupancy.idle_x_almost' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binidle_x_emptycross1Cbidle,emptyh__vlAnonCG_fifo_cg.cross_operation_occupancy.idle_x_empty' 67
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binidle_x_fullcross1Cbidle,fullh__vlAnonCG_fifo_cg.cross_operation_occupancy.idle_x_full' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binidle_x_partialcross1Cbidle,partialh__vlAnonCG_fifo_cg.cross_operation_occupancy.idle_x_partial' 5
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binread_only_x_almostcross1Cbread_only,almosth__vlAnonCG_fifo_cg.cross_operation_occupancy.read_only_x_almost' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binread_only_x_emptycross1Cbread_only,emptyh__vlAnonCG_fifo_cg.cross_operation_occupancy.read_only_x_empty' 70
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binread_only_x_fullcross1Cbread_only,fullh__vlAnonCG_fifo_cg.cross_operation_occupancy.read_only_x_full' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binread_only_x_partialcross1Cbread_only,partialh__vlAnonCG_fifo_cg.cross_operation_occupancy.read_only_x_partial' 5
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binwrite_only_x_almostcross1Cbwrite_only,almosth__vlAnonCG_fifo_cg.cross_operation_occupancy.write_only_x_almost' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binwrite_only_x_emptycross1Cbwrite_only,emptyh__vlAnonCG_fifo_cg.cross_operation_occupancy.write_only_x_empty' 68
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binwrite_only_x_fullcross1Cbwrite_only,fullh__vlAnonCG_fifo_cg.cross_operation_occupancy.write_only_x_full' 0
+C 'tcovergrouppagev_covergroup/__vlAnonCG_fifo_cgftb/uvm/fifo_coverage.svl23n36binwrite_only_x_partialcross1Cbwrite_only,partialh__vlAnonCG_fifo_cg.cross_operation_occupancy.write_only_x_partial' 2
